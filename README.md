@@ -1,11 +1,42 @@
-<div align="center">
+# New Foundation Private School - Fees Management System
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A modern school fees management system designed for "New Foundation Private School". 
 
-  <h1>Built with AI Studio</h2>
+## Features
+- **Dashboard**: High-level overview of collections, students, and outstanding balances.
+- **Student Management**: Register and manage student profiles across different sections (Infant, Junior, Standard 8).
+- **Payment Processing**: Record payments via Airtel Money, Mpamba, and Banks.
+- **Auto-Calculations**: Automatic balance calculation based on section fees and boarding options.
+- **Receipts**: Generation of printable payment receipts.
+- **Reports**: Daily and monthly collection summaries.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Tech Stack
+- **Frontend**: React 19, Tailwind CSS 4, Lucide Icons.
+- **Backend / Database**: Built with Firebase (Firestore & Auth) for real-time synchronization and security.
+- **State Management**: React Hooks.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Setup Instructions
 
-</div>
+### Environment Variables
+Ensure you have the following environment variables configured:
+- `GEMINI_API_KEY`: For any AI features (if enabled).
+- `FIREBASE_CONFIG`: Configuration for the database integration.
+
+### Installation
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+### MySQL Integration (Optional Reference)
+If you wish to host this using the original PHP/MySQL request, a `schema.sql` file is provided in the root directory. You can import this into your MySQL server. Note that the current implementation is migrated to a modern React + Firebase stack for better security and scalability in cloud environments.
+
+## Fee Structure
+- **Infant**: 100,000 MWK
+- **Junior**: 150,000 MWK
+- **Standard 8**: 160,000 MWK
+- **Boarding Add-on**: 500,000 MWK

@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reuseable logic gates
+    function isSignedIn() { return request.auth != null; }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+
+    // Validation Blueprint for Students
+    function isValidStudent(data) {
+      return data.size() >= 4 &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 200 &&
+             data.section in ['Infant', 'Junior', 'Standard 8'] &&
+             data.boarding is bool &&
+             data.parentContact is string && data.parentContact.size() <= 100;
+    }
+
+    // Validation Blueprint for Payments
+    function isValidPayment(data) {
+      return data.size() >= 5 &&
+             isValidId(data.studentId) &&
+             data.amount is number && data.amount > 0 &&
+             data.method in ['Airtel Money', 'Mpamba', 'National Bank', 'FDH Bank'] &&
+             data.reference is string && data.reference.size() <= 100 &&
+             data.date is string; // Date format handled in app
+    }
+
+    // Students Collection
+    match /students/{studentId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidStudent(incoming()) && (incoming().totalPaid == 0);
+      allow update: if isSignedIn() && (
+        // Allow updating core details
+        (incoming().diff(existing()).affectedKeys().hasOnly(['name', 'section', 'boarding', 'parentContact', 'totalPaid', 'balance'])) &&
+        isValidStudent(incoming())
+      );
+      allow delete: if isSignedIn();
+    }
+
+    // Payments Collection
+    match /payments/{paymentId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidPayment(incoming()) && 
+                    exists(/databases/$(database)/documents/students/$(incoming().studentId));
+      allow update, delete: if isSignedIn(); // Payments are usually immutable but admins can fix typos
+    }
+  }
+}

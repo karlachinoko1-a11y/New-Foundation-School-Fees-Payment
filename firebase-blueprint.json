@@ -1,0 +1,51 @@
+{
+  "entities": {
+    "student": {
+      "title": "Student",
+      "description": "Student record in the system",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the student" },
+        "section": { 
+          "type": "string", 
+          "enum": ["Infant", "Junior", "Standard 8"],
+          "description": "Educational section" 
+        },
+        "boarding": { "type": "boolean", "description": "Whether the student is in boarding" },
+        "parentContact": { "type": "string", "description": "Contact info for parents" },
+        "totalPaid": { "type": "number", "description": "Total fees paid so far" },
+        "balance": { "type": "number", "description": "Outstanding balance" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "section", "boarding", "parentContact"]
+    },
+    "payment": {
+      "title": "Payment",
+      "description": "Fee payment transaction",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "description": "ID of the student" },
+        "amount": { "type": "number", "description": "Amount paid in MWK" },
+        "method": { 
+          "type": "string", 
+          "enum": ["Airtel Money", "Mpamba", "National Bank", "FDH Bank"],
+          "description": "Payment method used" 
+        },
+        "reference": { "type": "string", "description": "Transaction reference number" },
+        "date": { "type": "string", "format": "date-time", "description": "Date of payment" },
+        "recordedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "amount", "method", "reference", "date"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": "student",
+      "description": "Storage for student records"
+    },
+    "/payments/{paymentId}": {
+      "schema": "payment",
+      "description": "Storage for payment transactions"
+    }
+  }
+}
